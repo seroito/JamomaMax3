@@ -27,9 +27,11 @@ ag.granular.suite" below.
   x86_64) on every push to `dev` and uploads the package folder as the artifacts `jamoma-windows`
   and `jamoma-macos`. Upstream's `ci.yml` (Debug, unit tests, Doxygen gate) also runs on every push.
   A Debug Windows build would not load in Max: it needs Visual Studio's debug C runtime. The Release
-  build uses the shared C runtime (`/MD`), which Max 9 installs next to Max.exe (`msvcp140.dll`,
-  `vcruntime140.dll`); if Windows still reports a missing or wrong runtime, Microsoft's Visual C++
-  Redistributable (x64) is the fix.
+  build uses the shared C++ runtime (`/MD`: `MSVCP140`, `VCRUNTIME140`, `VCRUNTIME140_1`). Max 9 does
+  not ship it; it comes from Microsoft's Visual C++ Redistributable (x64) in Windows' System32. The
+  user's Windows has version 14.50 (checked 2026-12-04), newer than the runners' Visual Studio 2022
+  compilers, so it is new enough (binaries from a newer compiler can crash with an older runtime).
+  On another machine without it: install the Visual C++ Redistributable (x64).
 - **Package:** the folder in Max's Packages must be named `Jamoma` and contain the artifact's content
   (`externals/`, `support/` with the core library, `help/`, `patchers/`, `init/`, ...). The user copies
   it into Max 9 by hand; Claude only gives the steps and never writes into the Max installation.
