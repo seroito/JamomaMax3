@@ -1,0 +1,56 @@
+# Fork only (seroito/JamomaMax3): Release builds of the Max package, uploaded as downloads for testing
+# in Max 9. Upstream's ci.yml builds Debug and keeps no files; a Debug build on Windows needs the
+# debug C runtime of Visual Studio, which a Max installation does not have. This file is separate
+# so that merging upstream/main never touches it. See .claude/CLAUDE.md.
+name: fork package
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure (x64)
+        run: cmake -S . -B build/release -A x64
+      - name: Build (Release)
+        run: cmake --build build/release --config Release
+      - name: List the package
+        shell: pwsh
+        run: Get-ChildItem package/Jamoma/externals, package/Jamoma/support | Select-Object Name
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamoma-windows
+          path: package/Jamoma
+      - name: Unit tests (Release)
+        run: ctest --test-dir build/release -C Release --output-on-failure
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Configure (universal arm64 + x86_64)
+        run: cmake -S . -B build/release -G Xcode -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0
+      - name: Build (Release)
+        run: cmake --build build/release --config Release
+      - name: Verify the externals are universal
+        run: |
+          set -e
+          ls package/Jamoma/externals package/Jamoma/support
+          for bin in package/Jamoma/externals/*.mxo/Contents/MacOS/* package/Jamoma/support/*.dylib; do
+            lipo -info "$bin" | grep -q arm64 && lipo -info "$bin" | grep -q x86_64 \
+              || { echo "ERROR: $bin is not universal"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jamoma-macos
+          path: package/Jamoma
+      - name: Unit tests (Release)
+        run: ctest --test-dir build/release -C Release --output-on-failure
