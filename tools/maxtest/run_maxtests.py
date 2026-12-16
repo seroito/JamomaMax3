@@ -209,7 +209,7 @@ def find_tests(tests_root, folders=()) -> list:
         base = root / MODULAR / folder
         if not base.is_dir():
             raise ValueError(f"no test folder {MODULAR / folder} in {root}")
-        found += [str(f.relative_to(root)) for f in base.rglob("*.maxtest.maxpat")]
+        found += [f.relative_to(root).as_posix() for f in base.rglob("*.maxtest.maxpat")]
     return sorted(set(found))
 
 
