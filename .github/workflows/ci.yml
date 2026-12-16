@@ -21,7 +21,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
       - name: Install Doxygen
@@ -45,13 +45,14 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
       # The official release file from GitHub, pinned by its checksum: the Chocolatey package downloads from SourceForge, which at times refuses.
       - name: Install Doxygen
         shell: pwsh
         run: |
+          $PSNativeCommandUseErrorActionPreference = $true
           $zip = "$env:RUNNER_TEMP\doxygen.zip"
           $dir = "$env:RUNNER_TEMP\doxygen"
           curl.exe -fsSL --retry 5 --retry-all-errors -o $zip https://github.com/doxygen/doxygen/releases/download/Release_1_18_0/doxygen-1.18.0.windows.x64.bin.zip

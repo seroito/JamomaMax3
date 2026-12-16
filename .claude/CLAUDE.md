@@ -44,6 +44,9 @@ ag.granular.suite" below.
   local files; `--online` asks every address, before a release) and `patcher_text.py` (`show`, `diff`, `trace [--up]`);
   `test_check_links.py` runs both. Same files in the user's other Max projects. The address in the licence notice of
   the `j.unit` help is gone, but a notice is not changed.
+- **Security and workflows** (2026-12-16): `tools/package/check_injection.py [--claude]` (hidden instructions, planted commands, actions not
+  pinned to a commit; reviewed places in `known/injection.known`; before every push and at session start) and `check_workflow.py
+  .github/workflows/*.yml` (mistakes that fail silently); `test_check_injection.py` runs both. Same files in the user's other Max projects.
 - **Testing:** the user tests in Max 9 on Windows first, then macOS. Upstream has never run the
   Windows build in Max (README, 2026-12-04), so the user's tests are the first ones. "Builds" or
   "unit tests pass" is not "works in Max".

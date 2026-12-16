@@ -1,0 +1,10 @@
+# check_injection.py: places looked at and found harmless (2026-12-16). rule<TAB>file<TAB>part of the line ("*" = whole file)
+comment	docs/inventory/j.message.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.model.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.parameter.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.receive.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.return.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.send.md	HAND-WRITTEN: everything below this line is kept
+comment	docs/inventory/j.view.md	HAND-WRITTEN: everything below this line is kept
+# upstream's generator of the easing pictures, runs only by hand
+patcher	package/Jamoma/media/easing_functions/generate_SVG_files_for_easing_functions.maxpat	"text" : "aka.shell"

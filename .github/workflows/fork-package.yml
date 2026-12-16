@@ -18,7 +18,7 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
       - name: Configure (x64)
@@ -28,7 +28,7 @@ jobs:
       - name: List the package
         shell: pwsh
         run: Get-ChildItem package/Jamoma/externals, package/Jamoma/support | Select-Object Name
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: jamoma-windows
           path: package/Jamoma
@@ -40,7 +40,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
       - name: Configure (universal arm64 + x86_64)
@@ -55,7 +55,7 @@ jobs:
             lipo -info "$bin" | grep -q arm64 && lipo -info "$bin" | grep -q x86_64 \
               || { echo "ERROR: $bin is not universal"; exit 1; }
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: jamoma-macos
           path: package/Jamoma
