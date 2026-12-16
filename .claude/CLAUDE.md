@@ -35,6 +35,9 @@ ag.granular.suite" below.
 - **Package:** the folder in Max's Packages must be named `Jamoma` and contain the artifact's content
   (`externals/`, `support/` with the core library, `help/`, `patchers/`, `init/`, ...). The user copies
   it into Max 9 by hand; Claude only gives the steps and never writes into the Max installation.
+- **Message types** (2026-12-16): `tools/package/check_method_types.py` compares raw `class_addmethod` registrations
+  with their handlers; `test_check_method_types.py` runs it with the other tool tests (upstream's `ci.yml` finds it by
+  itself). Files of the fork; the same check is in all the user's Max projects, keep the copies the same.
 - **Testing:** the user tests in Max 9 on Windows first, then macOS. Upstream has never run the
   Windows build in Max (README, 2026-12-04), so the user's tests are the first ones. "Builds" or
   "unit tests pass" is not "works in Max".
