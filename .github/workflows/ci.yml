@@ -37,6 +37,8 @@ jobs:
           python3 -m unittest discover -s tools/inventory
           python3 -m unittest discover -s tools/package
           python3 -m unittest discover -s tools/conformance
+          python3 -m unittest discover -s tools/maxtest
+          python3 -m unittest discover -s tools/refpages
       - name: Doxygen gate
         run: cmake --build --preset macos --target docs
 
@@ -69,5 +71,7 @@ jobs:
           python -m unittest discover -s tools/inventory
           python -m unittest discover -s tools/package
           python -m unittest discover -s tools/conformance
+          python -m unittest discover -s tools/maxtest
+          python -m unittest discover -s tools/refpages
       - name: Doxygen gate
         run: cmake --build --preset windows --target docs
