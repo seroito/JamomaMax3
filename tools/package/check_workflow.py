@@ -16,7 +16,11 @@ Reported (exit status 1):
               with more than one command, without $PSNativeCommandUseErrorActionPreference = $true: PowerShell
               goes on after a failing program and only the LAST command's exit code decides the step (the
               Jamoma057 package checks, 2026-12-13); use shell: bash (-e: stops at the first failure) or set it
+  WIN-PRINT   a step that can run on Windows starts one of the project's Python scripts that does not call
+              sys.stdout.reconfigure(errors='replace'): its console cannot show every character, and printing a file
+              name such as jcom.filter≈ ends the script with a UnicodeEncodeError (route_cords.py, 2026-12-16)
 """
+import os
 import re
 import sys
 
@@ -63,8 +67,8 @@ def commands(run):
     return n
 
 
-def pwsh_problems(doc):
-    out = []
+def windows_steps(doc):
+    """(step, its commands, its shell) of every run: step that can run on Windows."""
     shell_default = ((doc.get('defaults') or {}).get('run') or {}).get('shell')
     for name, job in (doc.get('jobs') or {}).items():
         runs_on = str(job.get('runs-on', ''))
@@ -77,13 +81,35 @@ def pwsh_problems(doc):
             cond = str(step.get('if', ''))
             if not isinstance(run, str) or re.search(r"runner\.os\s*==\s*'(Linux|macOS)'", cond):
                 continue
-            shell = str(step.get('shell') or job_shell or 'pwsh')
-            if shell.split()[0] not in ('pwsh', 'powershell'):
-                continue
-            if commands(run) > 1 and NATIVE_ERRORS not in run:
-                out.append(f'PWSH-EXIT   step "{step.get("name", run.splitlines()[0])}": {commands(run)} commands in '
-                           f'PowerShell, only the last one\'s exit code counts (shell: bash, or {NATIVE_ERRORS})')
+            yield step, run, str(step.get('shell') or job_shell or 'pwsh')
+
+
+def pwsh_problems(doc):
+    out = []
+    for step, run, shell in windows_steps(doc):
+        if shell.split()[0] in ('pwsh', 'powershell') and commands(run) > 1 and NATIVE_ERRORS not in run:
+            out.append(f'PWSH-EXIT   step "{step.get("name", run.splitlines()[0])}": {commands(run)} commands in '
+                       f'PowerShell, only the last one\'s exit code counts (shell: bash, or {NATIVE_ERRORS})')
     return out
+
+
+def print_problems(doc, source):
+    """source(path) = the text of a script of the project, or None"""
+    out = []
+    names = {m for _, run, _ in windows_steps(doc) for m in re.findall(r'\bpython3?(?:\.exe)?\s+(?:-\w+\s+)*([\w./\\-]+\.py)\b', run)}
+    for name in sorted(names):
+        code = source(name.replace('\\', '/'))
+        if code is not None and 'sys.stdout.reconfigure(' not in code:
+            out.append(f"WIN-PRINT   {name}: no sys.stdout.reconfigure(errors='replace')")
+    return out
+
+
+def script(workflow, name):
+    path = os.path.join(os.path.dirname(os.path.abspath(workflow)), '..', '..', name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding='utf-8') as f:
+        return f.read()
 
 
 def check(path):
@@ -93,7 +119,7 @@ def check(path):
 
 def check_text(text, path):
     doc = yaml.safe_load(text)
-    problems = pwsh_problems(doc)
+    problems = pwsh_problems(doc) + print_problems(doc, lambda name: script(path, name))
     for step in steps(doc):
         if str(step.get('uses', '')).startswith('actions/cache'):
             for p in str((step.get('with') or {}).get('path', '')).splitlines():
@@ -151,6 +177,11 @@ def self_test():
     found = pwsh_problems(yaml.safe_load(SELF_TEST))
     ok = len(found) == 1 and 'Package checks' in found[0]
     print(f'self-test: {len(found)} PWSH-EXIT found (expected 1): {"ok" if ok else "FAILED"}')
+    code = {'a.py': 'print(name)', 'b.py': "sys.stdout.reconfigure(errors='replace')"}
+    prints = print_problems(yaml.safe_load(SELF_TEST), code.get)
+    good = len(prints) == 1 and 'a.py' in prints[0]
+    print(f'self-test: {len(prints)} WIN-PRINT found (expected 1): {"ok" if good else "FAILED"}')
+    ok = ok and good
     return 0 if ok else 1
 
 
