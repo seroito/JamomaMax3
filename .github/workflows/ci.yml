@@ -8,9 +8,17 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: 'Also build for macOS'
+        type: boolean
+        default: false
 
 jobs:
   macos:
+    # Fork: only when started by hand ("Run workflow" on the Actions page, tick "Also build for macOS").
+    if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,6 +64,7 @@ jobs:
       - name: Unit tests
         run: ctest --preset windows
       - name: Python tool tests
+        shell: bash  # PowerShell goes on after a failing command; only the last one would count
         run: |
           python -m unittest discover -s tools/inventory
           python -m unittest discover -s tools/package

@@ -8,6 +8,11 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      macos:
+        description: 'Also build for macOS'
+        type: boolean
+        default: false
 
 jobs:
   windows:
@@ -31,6 +36,8 @@ jobs:
         run: ctest --test-dir build/release -C Release --output-on-failure
 
   macos:
+    # Fork: only when started by hand ("Run workflow" on the Actions page, tick "Also build for macOS").
+    if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4

@@ -23,7 +23,9 @@ ag.granular.suite" below.
 - **Fork changes stay in files of their own** so that merges do not conflict: this file and
   `.github/workflows/fork-package.yml`. Do not edit upstream's files on `dev` without a reason
   recorded here.
-- **Builds:** `fork-package.yml` builds **Release** on Windows x64 and macOS universal (arm64 +
+- **macOS only by hand** (user, 2026-12-16): in `fork-package.yml` and upstream's `ci.yml` the macOS job runs only when
+  started by hand with "Also build for macOS" (`gh workflow run NAME.yml --ref dev -f macos=true`).
+- **Builds:** `fork-package.yml` builds **Release** on Windows x64 (and macOS universal, arm64 +
   x86_64) on every push to `dev` and uploads the package folder as the artifacts `jamoma-windows`
   and `jamoma-macos`. Upstream's `ci.yml` (Debug, unit tests, Doxygen gate) also runs on every push.
   A Debug Windows build would not load in Max: it needs Visual Studio's debug C runtime. The Release
