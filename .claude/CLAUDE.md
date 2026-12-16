@@ -38,6 +38,10 @@ ag.granular.suite" below.
 - **Message types** (2026-12-16): `tools/package/check_method_types.py` compares raw `class_addmethod` registrations
   with their handlers; `test_check_method_types.py` runs it with the other tool tests (upstream's `ci.yml` finds it by
   itself). Files of the fork; the same check is in all the user's Max projects, keep the copies the same.
+- **Links and patchers as text** (2026-12-16): `tools/package/check_links.py` (known dead addresses in `known/links.known`, missing
+  local files; `--online` asks every address, before a release) and `patcher_text.py` (`show`, `diff`, `trace [--up]`);
+  `test_check_links.py` runs both. Same files in the user's other Max projects. The address in the licence notice of
+  the `j.unit` help is gone, but a notice is not changed.
 - **Testing:** the user tests in Max 9 on Windows first, then macOS. Upstream has never run the
   Windows build in Max (README, 2026-12-04), so the user's tests are the first ones. "Builds" or
   "unit tests pass" is not "works in Max".

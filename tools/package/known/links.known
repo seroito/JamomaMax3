@@ -1,0 +1,31 @@
+# Read by check_links.py (the same list in JamomaCore port-tools/known and ag.granular.suite-fork scripts/known). "dead HOST[/PATH]": must not come back. "hand ADDRESS": refuses programs, opens in a browser.
+# All tried on 2026-12-16 (user: do not use the Internet Archive).
+dead redmine.jamoma.org
+dead groupware.bek.no
+dead bek.no/groups
+dead pledgie.com
+dead electrotap.com                     # for sale
+dead audibledata.com                    # for sale
+dead cost-sid.org                       # an unrelated blog
+dead gdif.org                           # an empty page
+dead ambiophonics.org                   # "under construction"
+dead spatdif.org
+dead maxobjects.com
+dead virage-platform.org
+dead kunststipendiat.no
+dead opensoundcontrol.org               # now a general page of CCRMA
+dead archive.cnmat.berkeley.edu
+dead radio.uqam.ca/ambisonic
+dead ohloh.net
+dead jamoma.org/download.html
+dead jamoma.org/forums.html
+dead jamoma.org/tutorials
+dead sourceforge.net/mail
+dead cycling74.com/forums/topic.php
+dead cycling74.com/products/radial
+dead tecgraf.puc-rio.br/~mgattass
+dead iamas.ac.jp/~aka
+dead zoom.co.jp/english/products/h2
+dead hf.uio.no/imv/forskning/forskningsprosjekter/musicalgestures/gdif
+dead dl.dropbox.com/s/5hl7c2jhldvpjy6
+hand https://www.researchgate.net/publication/267550578_360_Localization_via_4x_RACE_Processing
